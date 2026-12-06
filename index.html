@@ -80,7 +80,8 @@ body.lapping .hud{opacity:1}
 .hud canvas{width:104px;height:70px;display:block;background:rgba(5,6,13,.55);border:1px solid var(--line);border-radius:12px}
 .hud .spd{background:rgba(5,6,13,.55);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font:900 15px var(--tech);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
 .hud .spd small{font:700 8px var(--tech);letter-spacing:.14em;color:var(--lilac);margin-left:3px}
-@media (max-aspect-ratio:1/1){body.lapping .cap:not(.hero-cap):not(.fin-cap) h2{margin-right:114px}}
+@media (max-aspect-ratio:1/1){body.lapping .cap:not(.hero-cap):not(.fin-cap) > h2:first-child{margin-right:114px}}
+@media (max-width:340px){.rd .av{width:50px;height:50px}.rd b{font-size:10px}}
 body:not(.live) .hud .spd{visibility:hidden}
 body.atfin .hud{opacity:0}
 /* pulsante sempre a portata */
@@ -140,6 +141,8 @@ footer{position:absolute;left:0;right:0;bottom:0;padding:14px var(--sr) calc(var
 footer a{color:#c9c3ff}
 footer details{display:inline}
 footer details[open]{display:block;margin-top:6px}
+.fin-cap.stretto .prize span{display:none}
+.fin-cap.stretto2 .alt{display:none}
 footer summary{display:inline;cursor:pointer;text-decoration:underline;color:#c9c3ff;list-style:none}
 footer summary::-webkit-details-marker{display:none}
 footer details p{margin:0 0 6px}
@@ -149,7 +152,7 @@ footer details[open] summary{display:block;margin:0 0 4px}
 /* orizzontale e computer: didascalie a sinistra */
 /* senza JavaScript: titolo, pulsante e chiusura leggibili uno sotto l'altro */
 html:not(.js) .cap,html:not(.js) .hero .herocta,html:not(.js) .hero .cue{position:static;opacity:1;margin:16px var(--sr) 0 var(--sl)}
-html:not(.js) .ch:not(.hero):not(.fin),html:not(.js) .hud,html:not(.js) .next,html:not(.js) .pill{display:none}
+html:not(.js) .ch:not(.hero):not(.fin),html:not(.js) .hud,html:not(.js) .next,html:not(.js) .pill,html:not(.js) .hero .cue{display:none}
 /* solo per creare l'immagine di apertura (?poster) */
 html.poster main,html.poster .hud,html.poster .pill,html.poster .shade,html.poster #load,html.poster #poster{display:none!important}
 html.poster #lap3d{opacity:1;transition:none}
@@ -170,13 +173,12 @@ html.poster #lap3d{opacity:1;transition:none}
 @media (min-aspect-ratio:1/1) and (max-height:500px){
   .cap h2 br{display:none}
   .cap h2,.fin .cap h2{font-size:clamp(30px,11vh,54px)} h1{font-size:clamp(40px,14vh,80px)}
-  .fin .acts{max-width:none}.fin .acts .cta{padding:12px 18px} .ico{width:64px;height:64px} .ico.wide{width:100px;height:60px} .cap .kick{margin:8px 0 4px}
+  .fin .acts{max-width:none}.fin .acts .cta{padding:12px 18px} .ico{width:64px;height:64px} .ico.wide{width:130px;height:78px} .cap .kick{margin:8px 0 4px}
   .brand .solo{height:22px}.brand .mcm{height:32px;width:32px} .hero .herocta{bottom:calc(var(--sb) + 14px)} .hero .cue{bottom:calc(var(--sb) + 12px);font-size:10px;letter-spacing:.14em} .hero .cue svg{width:18px;height:18px;margin-top:2px}
   .ch{min-height:max(calc(var(--vh) * 1.05), 460px)}
   .prize{margin-top:8px;padding:6px 10px}.prize b{font-size:16px}.prize span{font-size:12px}
   .board li:nth-child(n+4){display:none}
   .board li{padding:6px 2px;font-size:14px}
-  .fin-cap .prize{position:fixed;top:calc(var(--st) + 14px);right:var(--sr);width:min(36vw,340px);margin:0}
   .piloti .cap{width:calc(100vw - var(--sl) - var(--sr) - 124px)}
   .riders{display:flex;gap:8px;max-width:none;margin-top:10px}.rd{flex:0 0 56px}.rd .av{width:52px;height:52px;border-width:2px}.rd b{font-size:11px}
   .fin .acts{flex-direction:row;align-items:center;flex-wrap:wrap} footer{font-size:9.5px;padding-top:8px;padding-bottom:calc(var(--sb) + 8px)}
@@ -295,7 +297,14 @@ html.poster #lap3d{opacity:1;transition:none}
   var secs = [].slice.call(document.querySelectorAll('main .ch'));
   var caps = secs.map(function (s) { return [].slice.call(s.querySelectorAll('.cap')); });
   var tops = [], hs = [];
-  function measure() { secs.forEach(function (s, i) { var r = s.getBoundingClientRect(); tops[i] = r.top + scrollY; hs[i] = r.height; }); }
+  function measure() { secs.forEach(function (s, i) { var r = s.getBoundingClientRect(); tops[i] = r.top + scrollY; hs[i] = r.height; }); fitFin(); }
+  // rete di sicurezza al traguardo: se premio e regolamento sono lunghi, nulla deve finire sotto i crediti
+  function fitFin() {
+    var c = document.querySelector('.fin-cap'), f = document.querySelector('footer'); if (!c || !f) return;
+    c.classList.remove('stretto', 'stretto2');
+    var over = function () { return c.offsetTop + c.offsetHeight > innerHeight - f.offsetHeight - 6; };
+    if (over()) { c.classList.add('stretto'); if (over()) c.classList.add('stretto2'); }
+  }
   var lastY = -1, lastW = 0, lastMove = performance.now(), idle = false, lapbar = document.getElementById('lapbar');
   function layout() {
     var y = scrollY, vh = innerHeight, mid = y + vh * 0.45, n = secs.length;
@@ -393,7 +402,7 @@ html.poster #lap3d{opacity:1;transition:none}
   };
   function start3d() {
     loadBox.classList.add('wait');
-    var files = [["assets.js?v=e0de07a2",5.6],["bike.js?v=da771ae8",3.3],["volturno.js?v=9e55a5f5",1.3],["app.js?v=0b58ba2d",1.7]], tot = 0, got = 0;
+    var files = [["assets.js?v=e0de07a2",5.6],["bike.js?v=da771ae8",3.3],["volturno.js?v=9e55a5f5",1.3],["app.js?v=7ea36d4d",1.7]], tot = 0, got = 0;
     files.forEach(function (f) { tot += f[1]; });
     files.forEach(function (f) {
       var s = document.createElement('script'); s.src = f[0]; s.async = false;
