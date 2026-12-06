@@ -2,7 +2,7 @@
 
 Il videogioco per telefono di SOLO Racing Team, con il contest MCM Racing School x SOLO Racing Team.
 
-- `index.html`: pagina del contest (come si gioca, come si guida, classifica del Volturno in diretta).
+- `index.html`: pagina del contest. Scorrendo, la RS 660 fa un giro 3D del Circuito del Volturno dalla griglia al traguardo (fondo pagina = traguardo), con didascalie brevi: comandi, scelta del pilota, classifica del Volturno in diretta. Usa gli stessi file del gioco, che poi si apre già scaricato.
 - `gioco.html`: il gioco. Iscrizione, scelta della pista (Circuito Internazionale del Volturno, Limatola BN, oppure Circuito Presentazione 2027 SOLO Racing Team) e del pilota; una classifica per ogni pista.
 
 Si guida una Aprilia RS 660: telefono in orizzontale, si inclina per piegare, pollice destro gas, pollice sinistro freno.
