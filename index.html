@@ -324,6 +324,7 @@ html.poster #lap3d{opacity:1;transition:none}
     }
     body.classList.toggle('lapping', y > vh * 0.35);
     body.classList.toggle('atfin', mid > tops[n - 1] + hs[n - 1] * 0.05);
+    var bi = secs.findIndex(function (sct) { return sct.querySelector('#board'); }); if (bi >= 0 && window.SRT_BOARD_TICK) window.SRT_BOARD_TICK(Math.abs((mid - tops[bi]) / hs[bi] - 0.5) < 0.5);
     if (!live) drawMini(null);
   }
   // ---------------------------------------------------- minimappa del giro (stesso asse della pista 3D)
@@ -387,7 +388,9 @@ html.poster #lap3d{opacity:1;transition:none}
       okOnce = true;
     }).catch(function () { if (!okOnce) board.innerHTML = '<li class="dim">Classifica non raggiungibile in questo momento.</li>'; });
   }
-  load(); setInterval(load, 60000);
+  // ogni lettura costa crediti Make: una all'apertura, poi solo quando arrivi alla classifica (al massimo ogni 5 minuti, per mezz'ora)
+  var lastLoad = performance.now(), t0Load = lastLoad; load();
+  window.SRT_BOARD_TICK = function (atBoard) { var now = performance.now(); if (atBoard && !document.hidden && now - lastLoad > 300000 && now - t0Load < 1800000) { lastLoad = now; load(); } };
   // ---------------------------------------------------- giro 3D (stessi file del gioco: dopo, il gioco parte già scaricato)
   var live = false, bar = document.querySelector('#load i'), loadBox = document.getElementById('load'), spd = document.getElementById('spd');
   var dl = 0, init = 0; var showP = function () { loadBox.classList.remove('wait'); bar.style.width = Math.round((dl * 0.8 + init * 0.2) * 100) + '%'; };
@@ -402,7 +405,7 @@ html.poster #lap3d{opacity:1;transition:none}
   };
   function start3d() {
     loadBox.classList.add('wait');
-    var files = [["assets.js?v=e0de07a2",5.6],["bike.js?v=da771ae8",3.3],["volturno.js?v=9e55a5f5",1.3],["app.js?v=7ea36d4d",1.7]], tot = 0, got = 0;
+    var files = [["assets.js?v=e0de07a2",5.6],["bike.js?v=da771ae8",3.3],["volturno.js?v=9e55a5f5",1.3],["app.js?v=fbbdda43",1.7]], tot = 0, got = 0;
     files.forEach(function (f) { tot += f[1]; });
     files.forEach(function (f) {
       var s = document.createElement('script'); s.src = f[0]; s.async = false;
