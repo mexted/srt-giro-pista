@@ -206,11 +206,11 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   <div class="form">
     <div id="stepReg">
       <div class="row2"><input id="f_nome" maxlength="40" placeholder="Nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"><input id="f_cognome" maxlength="40" placeholder="Cognome" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></div>
-      <div class="row2"><input id="f_tel" type="tel" inputmode="tel" maxlength="20" placeholder="Telefono" autocomplete="tel" enterkeyhint="next"><input id="f_eta" type="number" min="6" max="99" inputmode="numeric" placeholder="Età" enterkeyhint="next"></div>
+      <div class="row2"><input id="f_tel" type="tel" inputmode="tel" maxlength="20" placeholder="Telefono" autocomplete="tel" enterkeyhint="next"><input id="f_eta" type="number" min="14" max="99" inputmode="numeric" placeholder="Età (14+)" enterkeyhint="next"></div>
       <input id="f_email" type="email" inputmode="email" maxlength="80" placeholder="Email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-      <label class="ck"><input type="checkbox" id="c_priv"><span>Ho letto l'<a href="#" id="openpriv">informativa privacy</a> e acconsento al trattamento dei miei dati per partecipare al gioco, alle classifiche e al contest (obbligatorio)</span></label>
-      <label class="ck"><input type="checkbox" id="c_mkt"><span>Acconsento a ricevere comunicazioni su attività, gare ed eventi di SOLO Racing Team (obbligatorio per giocare)</span></label>
-      <label class="ck" id="parentbox" hidden><input type="checkbox" id="c_gen"><span>Sono il genitore o tutore e acconsento per il minore (obbligatorio sotto i 14 anni)</span></label>
+      <label class="ck"><input type="checkbox" id="c_priv"><span>Ho letto l'<a href="#" id="openpriv">informativa privacy</a> (obbligatorio)</span></label>
+      <label class="ck"><input type="checkbox" id="c_mkt"><span>Voglio ricevere comunicazioni su gare, attività ed eventi di SOLO Racing Team (facoltativo)</span></label>
+      <label class="ck" id="parentbox" hidden><input type="checkbox" id="c_gen" style="display:none" tabindex="-1" aria-hidden="true"><span>Il gioco è riservato a chi ha almeno 14 anni</span></label>
       <p id="formerr" hidden></p>
       <button id="next">AVANTI</button>
     </div>
@@ -261,6 +261,6 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 <script src="assets.js?v=e0de07a2"></script>
 <script src="bike.js?v=da771ae8"></script>
 <script src="gioco-config.js?v=9f03dd4e"></script>
-<script src="app.js?v=b4647d2b"></script>
+<script src="app.js?v=0f23cb59"></script>
 </body>
 </html>
