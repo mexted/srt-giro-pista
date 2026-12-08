@@ -85,7 +85,7 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 .card #go,.card #next{display:block;width:100%;margin:14px 0 0;background:var(--violet);color:#fff;border:0;border-radius:14px;padding:16px;font:900 18px var(--tech);letter-spacing:.08em}
 .card #go:disabled,.card #next:disabled{opacity:.6}
 .card #go{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.form .note{font-size:11.5px;color:#8a8fa6;margin:10px 0 0;text-align:center}.form .note.credit{font-size:10px;margin-top:4px}.form .note.credit a{color:#8a8fa6}
+.form .note{font-size:11.5px;color:#8a8fa6;margin:10px 0 0;text-align:center}.form .note a{color:#b4abff}.form .note.credit{font-size:10px;margin-top:4px}.form .note.credit a{color:#8a8fa6}
 .form .hi{font-size:17px;margin:4px 0;text-align:center}
 #welcome{text-align:center;margin:2px 0 6px}
 .sec{font:700 12px var(--tech);letter-spacing:.16em;color:#b4abff;text-transform:uppercase;margin:16px 0 8px;text-align:left}
@@ -113,6 +113,45 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 #list .hc{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 #loading .t{font:600 14px var(--body);color:#c9cce0;text-align:center;padding:0 20px}
 .form .back{display:block;margin:12px auto 0;color:#b4abff;font-size:13px}
+/* già iscritto: per entrare bastano email e codice di recupero */
+#stepReg.login .solo-iscr{display:none!important}
+#stepReg:not(.login) .solo-login{display:none!important}
+#f_rec{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+#f_rec::placeholder{font-family:var(--body);letter-spacing:0;text-transform:none}
+#anteprima{font:600 13px var(--body);color:#b4abff;margin:12px 0 0;text-align:center}
+#rinnovo{background:rgba(212,255,0,.1);border:1px solid rgba(212,255,0,.4);border-radius:12px;padding:9px 12px;margin:2px 0 6px;font:600 13px/1.4 var(--body);color:#eef6c8;text-align:center}
+#tsbox{display:flex;justify-content:center;margin:10px 0 0}
+#tsbox:empty{display:none}
+.form .code{font:600 12.5px var(--body);color:#c9cce0;margin:0 0 6px;text-align:center}
+#hiCode,#mdCode{display:inline-block;font:900 15px/1.3 var(--tech);letter-spacing:.06em;background:var(--violet);color:#fff;border-radius:8px;padding:1px 8px;margin-left:4px}
+#welcome .links{display:flex;gap:18px;justify-content:center;margin:0;font-size:13px}
+.cd{flex:none;font:700 11px var(--tech);color:#b4abff;letter-spacing:.04em}
+#mydata{border:1px solid rgba(180,171,255,.35);background:rgba(109,91,255,.12);border-radius:14px;padding:10px 12px;margin:0 0 6px}
+#privacy .txt #mydata h3{margin:0 0 4px;display:flex;align-items:center;gap:6px}
+#mydata .ck{display:flex;gap:10px;align-items:flex-start;margin:8px 0 0;font:500 13px/1.4 var(--body);color:#d8d9e6}
+#mydata .ck input{margin:1px 0 0;width:22px;height:22px;flex:none;accent-color:#6d5bff}
+#mydata .nm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:10px 0 0;font:600 12.5px var(--body);color:#c9cce0}
+#mydata .nm span{flex:1 0 100%}
+#mydata .nm label{display:flex;align-items:center;gap:7px;font:500 13px var(--body);color:#d8d9e6}
+#mydata .nm input{margin:0;width:20px;height:20px;accent-color:#6d5bff}
+#mydata .act{margin-top:10px;flex-wrap:wrap;gap:8px}
+#md_rec{flex:1 0 100%}
+#md_del{background:rgba(255,90,106,.3)!important}
+#mydata button:disabled{opacity:.6}
+#md_msg{margin:8px 0 0;font:600 12.5px var(--body);color:#b4abff}
+#md_msg:empty{display:none}
+#privacy .txt .breve{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin:0 0 4px}
+#privacy .txt .ver{color:#8a8fa6;font-size:11px}
+/* telefono in orizzontale: le due scelte affiancate, così sotto si vede l'inizio dell'informativa */
+@media (orientation:landscape) and (max-height:520px){
+  #mydata{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:8px 10px}
+  #privacy .txt #mydata h3,#mydata .nm,#mydata .act,#md_msg{grid-column:1/-1}
+  #mydata .ck{margin-top:4px;font-size:12px}
+  #mydata .nm{margin-top:6px}
+  #mydata .nm span{flex:0 0 auto}
+  #mydata .act{margin-top:6px;flex-wrap:nowrap}
+  #mydata .act button,#md_rec{flex:1 1 0;font-size:12.5px}
+}
 /* telefono in orizzontale: logo a sinistra, modulo a destra, la pagina scorre */
 @media (orientation:landscape) and (max-height:520px){
   #start{padding-top:max(12px,env(safe-area-inset-top))}
@@ -155,6 +194,15 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 #settings .opt{display:flex;flex-direction:column;gap:10px}
 #settings label{font:600 13px var(--body);color:#c9cce0;display:flex;flex-direction:column;gap:6px}
 #settings input[type=range]{width:100%;accent-color:#6d5bff}
+/* riga Grafica: due scelte affiancate, quella in uso accesa; sotto una riga di stato (scaricamento, cambio al menu) */
+#settings .graf{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
+#settings .graf .gt{grid-column:1/-1;font:600 13px var(--body);color:#c9cce0}
+#settings .graf button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid transparent}
+#settings .graf button b{font:700 14px var(--body)}
+#settings .graf button small{font:500 11px/1.25 var(--body);color:#c9cce0}
+#settings .graf button.on{border-color:#6d5bff;background:rgba(109,91,255,.32)}
+#settings .graf button:disabled{opacity:.5}
+#gStato{grid-column:1/-1;margin:0;font:600 12px/1.3 var(--body);color:#d6d0ff}
 /* finestre sopra il gioco: i pulsanti in fondo restano sempre visibili, scorre solo l'elenco */
 #leader .box{display:flex;flex-direction:column}
 #leader #list{flex:1 1 auto;min-height:0;overflow:auto}
@@ -166,10 +214,35 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   #settings .opt label{grid-column:1/-1}
   .box button{padding:9px 8px;font-size:13px}
   .act{margin-top:8px}
+  /* più larga e più bassa: con la riga Grafica tutto resta visibile anche a 280 px di altezza */
+  #settings .box{width:min(640px,100%)}
+  #settings .opt label{flex-direction:row;align-items:center;gap:12px;white-space:nowrap}
+  #settings .graf{gap:6px 8px}
+  #settings .graf{grid-template-columns:auto 1fr 1fr}
+  #settings .graf .gt{grid-column:auto;align-self:center}
+  #settings .graf button{padding:6px 10px;gap:1px}
+  #settings .graf button b{font-size:13px}
+  #settings .graf button small{font-size:10.5px}
+}
+/* codice di recupero: grande, a larghezza fissa, si seleziona tutto con un tocco; sta in un telefono anche in orizzontale */
+#recbox{background:rgba(5,6,13,.88);display:none;z-index:16}
+#recbox.on{display:flex}
+#recbox .box{width:min(440px,100%);text-align:center}
+#rcCode{margin:8px 0 10px;padding:10px 6px;border:1px dashed rgba(180,171,255,.6);border-radius:12px;background:rgba(255,255,255,.07);color:#fff;font:700 clamp(26px,9vw,40px)/1.15 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;white-space:nowrap;-webkit-user-select:all;user-select:all}
+#recbox .rcT{margin:0;font:500 13.5px/1.4 var(--body);color:#c9cce0}
+#rcOk{background:var(--violet)}
+@media (orientation:landscape) and (max-height:520px){
+  #rcCode{font-size:34px;margin:4px 0 8px;padding:6px}
+  #recbox .rcT{font-size:12.5px}
 }
 #rotate{display:none;background:var(--bg);z-index:20;text-align:center;flex-direction:column;gap:12px;font:600 16px var(--body)}
 #rotate b{font:400 34px var(--display);text-transform:uppercase}
 @media (orientation:portrait) and (pointer:coarse){body.playing #rotate{display:flex}}
+/* grafica persa: gara in pausa finché il telefono la ridà (dopo 8 s compare anche "Ricarica la pagina") */
+#glperso{display:none;background:rgba(5,6,13,.86);z-index:25;text-align:center;flex-direction:column;gap:14px;font:600 16px var(--body)}
+#glperso.on{display:flex}
+#glperso b{font:400 30px var(--display);text-transform:uppercase}
+#glperso button{border:0;border-radius:12px;padding:10px 16px;font:700 14px var(--body);background:var(--violet);color:#fff}
 #loading{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:30;transition:opacity .6s}
 #loading.gone{opacity:0;pointer-events:none}
 #loading .b{width:min(300px,70vw);height:4px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
@@ -205,17 +278,23 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   </div>
   <div class="form">
     <div id="stepReg">
-      <div class="row2"><input id="f_nome" maxlength="40" placeholder="Nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"><input id="f_cognome" maxlength="40" placeholder="Cognome" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></div>
-      <div class="row2"><input id="f_tel" type="tel" inputmode="tel" maxlength="20" placeholder="Telefono" autocomplete="tel" enterkeyhint="next"><input id="f_eta" type="number" min="14" max="99" inputmode="numeric" placeholder="Età (14+)" enterkeyhint="next"></div>
+      <p id="rinnovo" hidden>Gioco rinnovato: iscriviti un'ultima volta, poi resti dentro. La classifica riparte da zero.</p>
+      <div class="row2 solo-iscr"><input id="f_nome" maxlength="40" placeholder="Nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"><input id="f_cognome" maxlength="40" placeholder="Cognome" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></div>
+      <div class="row2 solo-iscr"><input id="f_tel" type="tel" inputmode="tel" maxlength="20" placeholder="Telefono (facoltativo)" autocomplete="tel" enterkeyhint="next"><input id="f_eta" type="number" min="14" max="99" inputmode="numeric" placeholder="Età (14+)" enterkeyhint="next"></div>
       <input id="f_email" type="email" inputmode="email" maxlength="80" placeholder="Email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-      <label class="ck"><input type="checkbox" id="c_priv"><span>Ho letto l'<a href="#" id="openpriv">informativa privacy</a> (obbligatorio)</span></label>
-      <label class="ck"><input type="checkbox" id="c_mkt"><span>Voglio ricevere comunicazioni su gare, attività ed eventi di SOLO Racing Team (facoltativo)</span></label>
-      <label class="ck" id="parentbox" hidden><input type="checkbox" id="c_gen" style="display:none" tabindex="-1" aria-hidden="true"><span>Il gioco è riservato a chi ha almeno 14 anni</span></label>
+      <input id="f_rec" class="solo-login" maxlength="16" placeholder="Codice di recupero" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <label class="ck solo-iscr"><input type="checkbox" id="c_priv"><span>Ho letto l'<a href="#" id="openpriv">informativa privacy</a> (obbligatorio)</span></label>
+      <label class="ck solo-iscr"><input type="checkbox" id="c_mkt"><span>Facoltativo: voglio news e promozioni di SOLO Racing Team via email, SMS e WhatsApp. Posso revocare quando voglio.</span></label>
+      <label class="ck solo-iscr" id="c_mcm_row" hidden><input type="checkbox" id="c_mcm"><span id="c_mcm_t"></span></label>
+      <div id="tsbox"></div>
       <p id="formerr" hidden></p>
+      <p id="anteprima" class="solo-iscr" hidden></p>
       <button id="next">AVANTI</button>
+      <a href="#" id="modo" class="back">Già iscritto? Entra con email e codice di recupero</a>
+      <p id="perso" class="note solo-login"></p>
     </div>
     <div id="stepGarage" hidden>
-      <div id="welcome"><p class="hi">Ciao <b id="hiName"></b>!</p><a href="#" id="notme">Non sei tu? Iscriviti di nuovo</a></div>
+      <div id="welcome"><p class="hi">Ciao <b id="hiName"></b>!</p><p class="code">Il tuo codice in classifica <b id="hiCode"></b></p><p class="links"><a href="#" id="openpriv2">I tuoi dati</a><a href="#" id="notme">Non sei tu? Esci</a></p></div>
       <h3 class="sec">Scegli la pista</h3>
       <div class="tracks">
         <button class="trk" data-id="volturno"><i class="tg">Contest MCM</i><canvas id="map_volturno" width="300" height="150"></canvas><b>Circuito Internazionale del Volturno</b><span>Limatola (BN)&nbsp;· giro&nbsp;completo</span></button>
@@ -226,26 +305,42 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
       <p id="ridercredit"></p>
       <button id="go">INIZIA</button>
     </div>
-    <p class="note">In classifica compaiono solo nome, iniziale del cognome, pilota scelto e tempo. Una classifica per ogni pista.</p>
-    <p class="note credit">Modello 3D: <a href="https://sketchfab.com/3d-models/aprilia-rs660-a4f255b6d53e46769f72f995a68bbc25" target="_blank" rel="noopener">"Aprilia RS660"</a> di ejsnowy, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, semplificato per il telefono. Volturno: tracciato e dintorni © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL); territorio EOxCloudless 2017 di EOX IT Services GmbH (dati Copernicus Sentinel 2017, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); rilievi Terrain Tiles (Mapzen, AWS Open Data). Larghezze della pista, cordoli, barriere e pali misurati su immagini satellitari Esri World Imagery. Corpo del pilota: MakeHuman (CC0). <a href="./">Come si gioca e contest</a></p>
+    <p class="note">In classifica compaiono solo codice giocatore, nome e iniziale del cognome (o "Anonimo"), pilota e tempo. Una classifica per pista. <a href="#" data-priv>Privacy</a></p>
+    <p class="note credit">Modello 3D: <a href="https://sketchfab.com/3d-models/aprilia-rs660-a4f255b6d53e46769f72f995a68bbc25" target="_blank" rel="noopener">"Aprilia RS660"</a> di ejsnowy, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, semplificato per il telefono. Volturno: tracciato e dintorni © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL); territorio EOxCloudless 2017 di EOX IT Services GmbH (dati Copernicus Sentinel 2017, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); rilievi Terrain Tiles (Mapzen, AWS Open Data). Larghezze della pista, cordoli, barriere e pali misurati su immagini satellitari Esri World Imagery. Grafica Ultra: rilievi Terrain Tiles (Mapzen, AWS Open Data) da SRTM (U.S. Geological Survey) ed EU-DEM (prodotto con dati e informazioni Copernicus finanziati dall'Unione europea); territorio Sentinel-2 cloudless 2017 (<a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a>) di EOX IT Services GmbH, con dati Copernicus Sentinel 2016 e 2017 modificati (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); texture Poly Haven (CC0). Pilota: modello 3D di SOLO Racing Team. <a href="./">Come si gioca e contest</a></p>
   </div></div></div>
 
 <div id="privacy" class="screen"><div class="box">
   <h2>Informativa privacy</h2>
-  <div class="txt" id="privtxt"></div>
-  <div class="act"><button id="closep">Ho capito</button></div>
+  <div class="txt">
+    <div id="mydata" hidden>
+      <h3>I tuoi dati <b id="mdCode"></b></h3>
+      <label class="ck"><input type="checkbox" id="md_mkt"><span>Comunicazioni di SOLO Racing Team</span></label>
+      <label class="ck" id="md_mcm_row" hidden><input type="checkbox" id="md_mcm"><span id="md_mcm_t">Nome, cognome, email e telefono a MCM Racing School</span></label>
+      <div class="nm"><span>Nome in classifica</span><label><input type="radio" name="md_an" id="md_an0">Nome e iniziale</label><label><input type="radio" name="md_an" id="md_an1">Solo codice</label></div>
+      <div class="act"><button id="md_rec">Nuovo codice di recupero</button><button id="md_get">Scarica i miei dati</button><button id="md_del">Cancella tutto</button></div>
+      <p id="md_msg"></p>
+    </div>
+    <div id="privtxt"></div>
+  </div>
+  <div class="act"><button id="closep">Chiudi</button></div>
 </div></div>
 
 <div id="settings" class="screen"><div class="box">
   <h2>Impostazioni</h2>
   <div class="opt">
     <label>Dimensione comandi <input id="uisize" type="range" min="0.55" max="1.3" step="0.05" value="0.8"></label>
+    <div class="graf" role="group" aria-label="Grafica">
+      <span class="gt">Grafica</span>
+      <button id="gLeggera" aria-pressed="false"><b>Leggera</b><small>Fluida su ogni telefono e connessione</small></button>
+      <button id="gUltra" aria-pressed="false"><b>Ultra</b><small id="gUltraT">Massimo dettaglio</small></button>
+      <p id="gStato" hidden></p>
+    </div>
     <button id="view">Visuale: da dietro</button>
     <button id="cal">Centra sterzo (tieni il telefono dritto)</button>
     <button id="snd">Audio motore: acceso</button>
     <button id="garage">Cambia pista o pilota</button>
   </div>
-  <div class="act"><button id="closes">Torna in pista</button></div>
+  <div class="act"><button id="privbtn">I tuoi dati</button><button id="closes">Torna in pista</button></div>
 </div></div>
 
 <div id="leader" class="screen"><div class="box">
@@ -255,12 +350,20 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   <div class="act"><button id="again">Ricomincia</button><button id="closeb">Torna in pista</button></div>
 </div></div>
 
+<div id="recbox" class="screen"><div class="box">
+  <h2>Il tuo codice di recupero</h2>
+  <p id="rcCode"></p>
+  <p class="rcT">Serve solo per entrare da un altro telefono. Fai uno screenshot o copialo.</p>
+  <div class="act"><button id="rcCopy">Copia</button><button id="rcOk">Fatto</button></div>
+</div></div>
+
 <div id="rotate" class="screen"><b>Gira il telefono</b>Si gioca in orizzontale, come un manubrio.</div>
+<div id="glperso" class="screen"><b>Ripristino grafica</b><button id="glricarica" hidden>Ricarica la pagina</button></div>
 <div id="loading"><img src="media/logo-white.png" alt="" style="width:min(240px,60vw)"><div class="b"><i></i></div><div class="t">Carico il gioco</div></div>
 
-<script src="assets.js?v=e0de07a2"></script>
+<script src="assets.js?v=7686b40d"></script>
 <script src="bike.js?v=da771ae8"></script>
-<script src="gioco-config.js?v=9f03dd4e"></script>
-<script src="app.js?v=0f23cb59"></script>
+<script src="gioco-config.js?v=2dc8754a"></script>
+<script src="app.js?v=0f4d7dc3"></script>
 </body>
 </html>
