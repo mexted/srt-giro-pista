@@ -193,6 +193,8 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 .box button{border:0;border-radius:12px;padding:10px;font:700 14px var(--body);background:rgba(255,255,255,.12);color:#fff}
 .act button{flex:1}
 #closeb,#closes{background:var(--violet)}
+#settings .act{flex-wrap:wrap}
+#settings .act button{flex:1 1 auto}
 #settings .opt{display:flex;flex-direction:column;gap:10px}
 #settings label{font:600 13px var(--body);color:#c9cce0;display:flex;flex-direction:column;gap:6px}
 #settings input[type=range]{width:100%;accent-color:#6d5bff}
@@ -225,6 +227,11 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   #settings .graf button{padding:6px 10px;gap:1px}
   #settings .graf button b{font-size:13px}
   #settings .graf button small{font-size:10.5px}
+}
+/* iPhone in orizzontale con la barra del browser (734x283): con la riga di stato della Grafica accesa (Ultra che si scarica o è pronta)
+   si tolgono le due descrizioni sotto Leggera e Ultra, così anche la riga di pulsanti in fondo resta tutta visibile */
+@media (orientation:landscape) and (max-height:300px){
+  #settings .graf:has(#gStato:not([hidden])) button small{display:none}
 }
 /* codice di recupero: grande, a larghezza fissa, si seleziona tutto con un tocco; sta in un telefono anche in orizzontale */
 #recbox{background:rgba(5,6,13,.88);display:none;z-index:16}
@@ -342,7 +349,7 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
     <button id="snd">Audio motore: acceso</button>
     <button id="garage">Cambia pista o pilota</button>
   </div>
-  <div class="act"><button id="privbtn">I tuoi dati</button><button id="closes">Torna in pista</button></div>
+  <div class="act"><button id="riparti">Riparti dal giro di lancio</button><button id="privbtn">I tuoi dati</button><button id="closes">Torna in pista</button></div>
 </div></div>
 
 <div id="leader" class="screen"><div class="box">
@@ -366,6 +373,6 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 <script src="assets.js?v=7686b40d"></script>
 <script src="bike.js?v=da771ae8"></script>
 <script src="gioco-config.js?v=815de296"></script>
-<script src="app.js?v=e3c32d11"></script>
+<script src="app.js?v=5af9b4c6"></script>
 </body>
 </html>
