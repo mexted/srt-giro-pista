@@ -1,7 +1,7 @@
 {
- "versione": "4453e8b7",
+ "versione": "e8bec08c",
  "formato": 1,
- "totale": 4315512,
+ "totale": 3741693,
  "file": {
   "osm": {
    "nome": "osm.be0766a2.json",
@@ -111,10 +111,10 @@
    }
   },
   "pilota": {
-   "nome": "../media/pilota-ultra.865dfb98.json",
-   "percorso": "media/pilota-ultra.865dfb98.json",
-   "byte": 1519989,
-   "sha256": "2865f557089627bf663e5325f30bf5e099056e722005a06d36fa7f526bf09573",
+   "nome": "../media/pilota-ultra.bf0623c3.json",
+   "percorso": "media/pilota-ultra.bf0623c3.json",
+   "byte": 946170,
+   "sha256": "cbb8deb5427dddbc2c26b61d2c391c88eb358bcd27f8dce430414b19c80a31ec",
    "tipo": "json"
   }
  },

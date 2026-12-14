@@ -19,6 +19,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .glass{background:linear-gradient(140deg,rgba(5,6,13,.62),rgba(30,22,92,.55));border:1px solid rgba(255,255,255,.12);border-radius:calc(10px * var(--ui))}
 .lap{position:absolute;left:var(--sl);top:var(--st);padding:calc(5px * var(--ui)) calc(10px * var(--ui))}
 .lap #cur{font:900 max(15px,calc(19px * var(--ui))) var(--tech);line-height:1.1}
+/* giro che non vale (fuori dai limiti di pista): cronometro rosso fino al traguardo */
+.lap #cur.nv{color:#ff5a6a}
 .lap #cur i,#list .row .t i{display:inline-block;width:.84em;text-align:center;font-style:normal}
 .lap .sub{display:flex;gap:calc(10px * var(--ui));margin-top:2px;font:600 max(10.5px,calc(10px * var(--ui))) var(--tech);color:#c9cce0}
 .lap .sub b{color:#fff}
@@ -278,7 +280,7 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   </div>
   <div class="form">
     <div id="stepReg">
-      <p id="rinnovo" hidden>Gioco rinnovato: iscriviti un'ultima volta con lo stesso nome e cognome per ritrovare i tuoi tempi. Poi resti dentro.</p>
+      <p id="rinnovo" class="solo-iscr" hidden>Gioco rinnovato: iscriviti un'ultima volta con lo stesso nome e cognome per ritrovare i tuoi tempi. Poi resti dentro.</p>
       <div class="row2 solo-iscr"><input id="f_nome" maxlength="40" placeholder="Nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"><input id="f_cognome" maxlength="40" placeholder="Cognome" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></div>
       <div class="row2 solo-iscr"><input id="f_tel" type="tel" inputmode="tel" maxlength="20" placeholder="Telefono (facoltativo)" autocomplete="tel" enterkeyhint="next"><input id="f_eta" type="number" min="14" max="99" inputmode="numeric" placeholder="Età (14+)" enterkeyhint="next"></div>
       <input id="f_email" type="email" inputmode="email" maxlength="80" placeholder="Email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
@@ -363,7 +365,7 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 
 <script src="assets.js?v=7686b40d"></script>
 <script src="bike.js?v=da771ae8"></script>
-<script src="gioco-config.js?v=0e795d1d"></script>
-<script src="app.js?v=ebc9ab01"></script>
+<script src="gioco-config.js?v=815de296"></script>
+<script src="app.js?v=e3c32d11"></script>
 </body>
 </html>
