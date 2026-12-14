@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05060d">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="media/icona-180.png">
+<meta name="apple-mobile-web-app-title" content="Giro Pista">
 <title>Giro Pista SOLO Racing Team</title>
 <style>
 :root{--bg:#05060d;--ink:#f4f5f9;--muted:#9aa0b5;--violet:#6d5bff;--deep:#2b1e8f;--display:"Anton",Impact,sans-serif;--tech:"Orbitron",monospace;--body:"Inter",system-ui,sans-serif;--ui:.8;
@@ -247,6 +249,25 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 #rotate{display:none;background:var(--bg);z-index:20;text-align:center;flex-direction:column;gap:12px;font:600 16px var(--body)}
 #rotate b{font:400 34px var(--display);text-transform:uppercase}
 @media (orientation:portrait) and (pointer:coarse){body.playing #rotate{display:flex}}
+/* pulsante Schermo intero in partita, sotto i tempi: si vede finché non si è a schermo intero, mai nell'app aperta dalla Home */
+#fsbtn{position:absolute;left:var(--sl);top:calc(var(--st) + 10px * var(--ui) + max(16.5px, 20.9px * var(--ui)) + max(13.2px, 12.5px * var(--ui)) + 10px);display:none;align-items:center;gap:6px;pointer-events:auto;background:rgba(5,6,13,.55);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:max(6px,calc(5px * var(--ui))) max(12px,calc(10px * var(--ui)));font:600 max(12px,calc(11px * var(--ui))) var(--body)}
+#fsbtn svg{width:1.15em;height:1.15em;flex:none}
+body.playing:not(.fs):not(.app) #fsbtn{display:flex}
+/* iPhone: come avere il gioco a tutto schermo (dall'icona sulla schermata Home) */
+#fsinfo{background:rgba(5,6,13,.8);display:none;z-index:12}
+#fsinfo.on{display:flex}
+#fsinfo .box{width:min(560px,100%)}
+#fsinfo p{margin:0;font:500 14px/1.45 var(--body);color:#dfe2f0}
+#fsinfook{background:var(--violet)}
+#fsinfo .altro,#fsinfo.altro .ios{display:none}
+#fsinfo.altro .altro{display:block}
+/* Android con lo schermo bloccato in orizzontale ma il telefono ancora dritto in mano: si parte quando lo giri */
+body.girare #rotate,body.rigirare #rotate{display:flex}
+/* Android: uscito dallo schermo intero in gara (gesto indietro, cambio app): un tocco ci torna. Sopra "Gira il telefono": con la
+   rotazione automatica spenta la pagina torna in verticale anche col telefono di traverso, e solo questo tocco la rigira */
+#fsback{display:none;background:rgba(5,6,13,.86);z-index:21;text-align:center;flex-direction:column;gap:12px;font:600 16px var(--body)}
+#fsback.on{display:flex}
+#fsback b{font:400 30px var(--display);text-transform:uppercase}
 /* grafica persa: gara in pausa finché il telefono la ridà (dopo 8 s compare anche "Ricarica la pagina") */
 #glperso{display:none;background:rgba(5,6,13,.86);z-index:25;text-align:center;flex-direction:column;gap:14px;font:600 16px var(--body)}
 #glperso.on{display:flex}
@@ -266,6 +287,7 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   <div id="pitlim">PIT LIMITER 60</div>
   <div class="speed glass"><span id="spd">0</span><span class="u"> KM/H</span><span id="gear">N</span></div>
   <div class="tools"><button id="setbtn">Impostazioni</button><button id="board">Classifica</button></div>
+  <button id="fsbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Schermo intero</button>
 </div>
 <div id="steer"><div id="sl" class="sbtn">&#9664;</div><div id="sr" class="sbtn">&#9654;</div></div>
 <div id="brake" class="pedal">FRENO</div>
@@ -366,6 +388,13 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   <div class="act"><button id="rcCopy">Copia</button><button id="rcOk">Fatto</button></div>
 </div></div>
 
+<div id="fsback" class="screen"><b>Schermo intero</b>Tocca per tornare in pista</div>
+<div id="fsinfo" class="screen"><div class="box">
+  <h2>Schermo intero</h2>
+  <p class="ios">Su iPhone il browser non lo permette. Per giocare a tutto schermo apri il gioco in Safari, tocca Condividi e poi &laquo;Aggiungi alla schermata Home&raquo;. Dall'icona rientri con email e codice di recupero (se non lo hai, in &laquo;I tuoi dati&raquo; ne crei uno nuovo).</p>
+  <p class="altro">Qui il browser non lo permette: per giocare a tutto schermo apri il gioco in Chrome o in Safari.</p>
+  <div class="act"><button id="fsinfook">Torna in pista</button></div>
+</div></div>
 <div id="rotate" class="screen"><b>Gira il telefono</b>Si gioca in orizzontale, come un manubrio.</div>
 <div id="glperso" class="screen"><b>Ripristino grafica</b><button id="glricarica" hidden>Ricarica la pagina</button></div>
 <div id="loading"><img src="media/logo-white.png" alt="" style="width:min(240px,60vw)"><div class="b"><i></i></div><div class="t">Carico il gioco</div></div>
@@ -373,6 +402,6 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 <script src="assets.js?v=7686b40d"></script>
 <script src="bike.js?v=da771ae8"></script>
 <script src="gioco-config.js?v=815de296"></script>
-<script src="app.js?v=5af9b4c6"></script>
+<script src="app.js?v=3ec79fa0"></script>
 </body>
 </html>
