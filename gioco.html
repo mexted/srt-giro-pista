@@ -26,6 +26,12 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .lap #cur i,#list .row .t i{display:inline-block;width:.84em;text-align:center;font-style:normal}
 .lap .sub{display:flex;gap:calc(10px * var(--ui));margin-top:2px;font:600 max(10.5px,calc(10px * var(--ui))) var(--tech);color:#c9cce0}
 .lap .sub b{color:#fff}
+/* giro appena finito: piccolo, sotto il cronometro. Al centro copriva la pista proprio arrivando alla curva 1 (segnalato dai piloti) */
+#esito{position:absolute;left:-1px;top:calc(100% + 5px);width:max-content;max-width:calc(100% + 2px);padding:calc(4px * var(--ui)) calc(10px * var(--ui));font:700 max(11px,calc(12px * var(--ui))) var(--tech);line-height:1.35;white-space:pre-line;opacity:0;transition:opacity .3s}
+#esito.on{opacity:1}
+#hud.conesito #fsbtn{opacity:0;pointer-events:none}   /* sta nello stesso punto: per quei 5 secondi lascia il posto */
+#esito.pb{border-color:#a6e22e;color:#d4ff00}
+#esito.nv{border-color:#ff5a6a;color:#ffb3bb}
 .speed{position:absolute;right:var(--sr);top:var(--st);padding:calc(4px * var(--ui)) calc(10px * var(--ui));text-align:right}
 .speed #spd{font:900 max(19px,calc(24px * var(--ui))) var(--tech);line-height:1;display:inline-block;min-width:3ch;text-align:right}
 .speed .u{font:700 max(9px,calc(8px * var(--ui))) var(--tech);color:#b4abff;letter-spacing:.14em}
@@ -65,7 +71,19 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 #start{position:relative;inset:auto;min-height:100vh;min-height:100svh;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:radial-gradient(ellipse at 30% 10%,rgba(109,91,255,.35),transparent 60%),linear-gradient(160deg,#05060d,#140c45)}
 #start.gone{display:none}
 .card{max-width:440px;width:100%;text-align:center}
-.card .lead img{width:min(190px,52vw)}
+/* SOLO x MCM, la stessa coppia di loghi della pagina del contest. Il logo MCM è un tondo con gli angoli bianchi (jpg): si ritaglia */
+.brand{display:flex;align-items:center;justify-content:center;gap:12px}
+.card .brand{margin:0 0 10px}
+.brand .solo{width:min(190px,50vw);height:auto;display:block}
+.brand .x{font:900 14px var(--tech);color:var(--muted)}
+.brand .mcm{width:min(56px,15vw);height:min(56px,15vw);object-fit:cover;border-radius:50%;display:block}
+/* "Contest MCM Racing School" sulla riga di "Scegli il pilota": il nome è scritto perché nel logo non c'è. Sta sulla stessa riga per non
+   spingere i piloti sotto il pulsante INIZIA */
+.secr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.secr .sec{margin:0}
+.mcmtag{display:flex;align-items:center;gap:7px;flex:none;text-align:left;white-space:nowrap;font:700 11.5px/1.15 var(--body);color:#d4ff00}
+.mcmtag img{width:28px;height:28px;object-fit:cover;border-radius:50%;display:block}
+.mcmtag small{display:block;font:700 8.5px/1.25 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:#c9cce0}
 .card h1{font:400 clamp(38px,11vw,54px)/1 var(--display);text-transform:uppercase;margin:10px 0 2px}
 .card .k{font:700 12px var(--tech);letter-spacing:.18em;color:#b4abff;text-transform:uppercase}
 .card p{color:#c9cce0;font-size:14px;line-height:1.45;margin:8px auto;max-width:440px}
@@ -116,6 +134,8 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 #list .row .n{display:flex;align-items:center;gap:7px;min-width:0}#list .row .n em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #list .hc{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 #loading .t{font:600 14px var(--body);color:#c9cce0;text-align:center;padding:0 20px}
+#loading .brand .solo{width:min(210px,50vw)} #loading .brand .mcm{width:min(66px,16vw);height:min(66px,16vw)}
+#loading .k{font:700 11px/1.5 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:#d4ff00;text-align:center;padding:0 20px}
 .form .back{display:block;margin:12px auto 0;color:#b4abff;font-size:13px}
 /* già iscritto: per entrare bastano email e codice di recupero */
 #stepReg.login .solo-iscr{display:none!important}
@@ -123,6 +143,12 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
 /* codice perso: basta l'email, il codice arriva lì */
 #stepReg.perso .solo-iscr{display:none!important}
 #stepReg:not(.perso) .solo-perso{display:none!important}
+/* conferma dell'iscrizione: i dati restano, sotto il codice arrivato per email */
+#stepReg:not(.conferma) .solo-conferma{display:none!important}
+#stepReg.conferma .non-conferma{display:none!important}
+#f_cod{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+#f_cod::placeholder{font-family:var(--body);letter-spacing:0;text-transform:none}
+#confok{background:rgba(212,255,0,.1);border:1px solid rgba(212,255,0,.4);border-radius:12px;padding:9px 12px;margin:2px 0 10px;font:600 13px/1.4 var(--body);color:#eef6c8;text-align:center;overflow-wrap:anywhere}
 #stepReg .solo-perso{font:600 14px/1.45 var(--body);color:#e4e6f2;text-align:center;margin:2px 0 10px}
 #mailok{background:rgba(212,255,0,.1);border:1px solid rgba(212,255,0,.4);border-radius:12px;padding:9px 12px;margin:2px 0 10px;font:600 13px/1.4 var(--body);color:#eef6c8;text-align:center;overflow-wrap:anywhere}
 #f_rec{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
@@ -166,7 +192,8 @@ html.reg body{height:auto;min-height:100%;overflow:visible;touch-action:manipula
   #start{padding-top:max(12px,env(safe-area-inset-top))}
   #start .card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 24px;align-items:start;text-align:left;max-width:820px}
   #start .lead{position:sticky;top:12px}
-  #start .lead img{width:min(170px,26vw)} #start .card h1{font-size:38px;margin:6px 0 0}
+  #start .brand{justify-content:flex-start;gap:10px} #start .brand .solo{width:min(150px,20vw)} #start .brand .mcm{width:min(46px,6.2vw);height:min(46px,6.2vw)}
+  #start .card h1{font-size:38px;margin:6px 0 0}
   #start .card .lead p{display:none}
   #start .card .k{display:none}
   #start .card .how{display:flex;justify-content:flex-start;margin:12px 0 0}
@@ -287,7 +314,7 @@ body.girare #rotate,body.rigirare #rotate{display:flex}
 <body>
 <div id="stage"></div>
 <div id="hud">
-  <div class="lap glass"><div id="cur">Giro di lancio</div><div class="sub"><span>Ultimo <b id="last">--:--.---</b></span><span>Migliore <b id="best">--:--.---</b></span></div></div>
+  <div class="lap glass"><div id="cur">Giro di lancio</div><div class="sub"><span>Ultimo <b id="last">--:--.---</b></span><span>Migliore <b id="best">--:--.---</b></span></div><div id="esito" class="glass" role="status"></div></div>
   <canvas id="map" width="300" height="150"></canvas>
   <div id="pitlim">PIT LIMITER 60</div>
   <div class="speed glass"><span id="spd">0</span><span class="u"> KM/H</span><span id="gear">N</span></div>
@@ -302,7 +329,7 @@ body.girare #rotate,body.rigirare #rotate{display:flex}
 
 <div id="start" class="screen"><div class="card">
   <div class="lead">
-    <img src="media/logo-white.png" alt="SOLO Racing Team">
+    <div class="brand"><img class="solo" src="media/logo-white.png" alt="SOLO Racing Team"><span class="x" aria-hidden="true">X</span><img class="mcm" src="media/mcm-logo.png" alt="MCM Racing School"></div>
     <div class="k">Il videogioco di SOLO Racing&nbsp;Team</div>
     <h1>Giro pista</h1>
     <p class="tip">Più comodo: iscriviti col telefono in verticale, poi giralo per giocare.</p>
@@ -316,20 +343,24 @@ body.girare #rotate,body.rigirare #rotate{display:flex}
     <div id="stepReg">
       <p id="rinnovo" class="solo-iscr" hidden>Gioco rinnovato: iscriviti un'ultima volta con lo stesso nome e cognome per ritrovare i tuoi tempi. Poi resti dentro.</p>
       <div class="row2 solo-iscr"><input id="f_nome" maxlength="40" placeholder="Nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"><input id="f_cognome" maxlength="40" placeholder="Cognome" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></div>
-      <div class="row2 solo-iscr"><input id="f_tel" type="tel" inputmode="tel" maxlength="20" placeholder="Telefono" autocomplete="tel" enterkeyhint="next"><input id="f_eta" type="number" min="14" max="99" inputmode="numeric" placeholder="Età (14+)" enterkeyhint="next"></div>
+      <div class="row2 solo-iscr"><input id="f_tel" type="tel" inputmode="tel" maxlength="20" placeholder="Cellulare" autocomplete="tel" enterkeyhint="next"><input id="f_eta" type="number" min="14" max="99" inputmode="numeric" placeholder="Età (14+)" enterkeyhint="next"></div>
       <p class="solo-perso">Hai perso il codice di recupero? Scrivi l'email con cui ti sei iscritto: te ne mandiamo uno nuovo.</p>
       <p id="mailok" class="solo-login" role="status" hidden></p>
+      <p id="confok" class="solo-conferma" role="status"></p>
       <input id="f_email" type="email" inputmode="email" maxlength="80" placeholder="Email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
       <input id="f_rec" class="solo-login" maxlength="16" placeholder="Codice di recupero" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done">
       <label class="ck solo-iscr"><input type="checkbox" id="c_priv"><span>Ho letto l'<a href="#" id="openpriv">informativa privacy</a> (obbligatorio)</span></label>
       <label class="ck solo-iscr"><input type="checkbox" id="c_mkt"><span>Voglio news e promozioni di SOLO Racing Team via email, SMS e WhatsApp (obbligatorio per iscriversi). Posso revocare quando voglio.</span></label>
       <label class="ck solo-iscr" id="c_mcm_row" hidden><input type="checkbox" id="c_mcm"><span id="c_mcm_t"></span></label>
+      <input id="f_cod" class="solo-conferma" maxlength="16" placeholder="Codice arrivato per email" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done">
       <div id="tsbox"></div>
       <p id="formerr" hidden></p>
       <p id="anteprima" class="solo-iscr" hidden></p>
       <button id="next">AVANTI</button>
       <a href="#" id="modo" class="back">Già iscritto? Entra con email e codice di recupero</a>
       <a href="#" id="perso" class="back solo-login">Codice perso? Te lo mandiamo per email</a>
+      <a href="#" id="hocod" class="back solo-iscr non-conferma">Hai già il codice arrivato per email? Scrivilo qui</a>
+      <a href="#" id="rimanda" class="back solo-conferma">Non è arrivato? Mandamelo di nuovo</a>
     </div>
     <div id="stepGarage" hidden>
       <div id="welcome"><p class="hi">Ciao <b id="hiName"></b>!</p><p class="code">Il tuo codice in classifica <b id="hiCode"></b></p><p class="links"><a href="#" id="openpriv2">I tuoi dati</a><a href="#" id="notme">Non sei tu? Esci</a></p></div>
@@ -338,7 +369,7 @@ body.girare #rotate,body.rigirare #rotate{display:flex}
         <button class="trk" data-id="volturno"><i class="tg">Contest MCM</i><canvas id="map_volturno" width="300" height="150"></canvas><b>Circuito Internazionale del Volturno</b><span>Limatola (BN)&nbsp;· giro&nbsp;completo</span></button>
         <button class="trk" data-id="presentazione"><canvas id="map_presentazione" width="300" height="150"></canvas><b>Circuito Presentazione 2027</b><span>SOLO Racing Team</span></button>
       </div>
-      <h3 class="sec">Scegli il pilota</h3>
+      <div class="secr"><h3 class="sec">Scegli il pilota</h3><div class="mcmtag"><img src="media/mcm-logo.png" alt=""><span><small>Contest</small>MCM Racing School</span></div></div>
       <div class="riders" id="riders"></div>
       <p id="ridercredit"></p>
       <button id="go">INIZIA</button>
@@ -404,11 +435,11 @@ body.girare #rotate,body.rigirare #rotate{display:flex}
 </div></div>
 <div id="rotate" class="screen"><b>Gira il telefono</b>Si gioca in orizzontale, come un manubrio.</div>
 <div id="glperso" class="screen"><b>Ripristino grafica</b><button id="glricarica" hidden>Ricarica la pagina</button></div>
-<div id="loading"><img src="media/logo-white.png" alt="" style="width:min(240px,60vw)"><div class="b"><i></i></div><div class="t">Carico il gioco</div></div>
+<div id="loading"><div class="brand"><img class="solo" src="media/logo-white.png" alt="SOLO Racing Team"><span class="x" aria-hidden="true">X</span><img class="mcm" src="media/mcm-logo.png" alt="MCM Racing School"></div><div class="k">SOLO&nbsp;Racing&nbsp;Team&nbsp;x MCM&nbsp;Racing&nbsp;School</div><div class="b"><i></i></div><div class="t">Carico il gioco</div></div>
 
 <script src="assets.js?v=7686b40d"></script>
 <script src="bike.js?v=da771ae8"></script>
-<script src="gioco-config.js?v=1b92b845"></script>
-<script src="app.js?v=fb410da1"></script>
+<script src="gioco-config.js?v=6b3924bc"></script>
+<script src="app.js?v=3562581f"></script>
 </body>
 </html>
